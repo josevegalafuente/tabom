@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ta Bom — Brownies, galletas y roles de canela artesanales</title>
+  <meta name="description" content="Repostería artesanal en La Paz. Brownies, galletas con chispas de chocolate y roles de canela horneados con cariño todos los días.">
+
+  <!-- Tipografías: Fraunces (display) + Manrope (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================ NAVEGACIÓN ================ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo" aria-label="Ta Bom inicio">
+        <span class="logo__mark">TB</span>
+        <span>Ta Bom</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav__menu">
+          <li><a href="index.html" class="nav__link">Inicio</a></li>
+          <li><a href="menu.html" class="nav__link">Menú</a></li>
+          <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="menu.html" class="btn btn--primary btn--small">Ordenar</a>
+        <button class="cart-btn" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+        <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================ HERO ================ -->
+  <section class="hero">
+    <div class="hero__decor"></div>
+    <div class="container hero__inner">
+
+      <div class="hero__content">
+        <span class="eyebrow reveal">Repostería artesanal · La Paz</span>
+        <h1 class="hero__title reveal reveal--delay-1">
+          Recién <em>horneado</em>,<br>siempre con cariño
+        </h1>
+        <p class="hero__lead reveal reveal--delay-2">
+          Brownies densos, galletas con chispas de chocolate de tres tipos
+          y roles de canela que llenan la casa de aroma. Hechos a mano,
+          en pequeñas tandas, todos los días.
+        </p>
+        <div class="hero__ctas reveal reveal--delay-3">
+          <a href="menu.html" class="btn btn--primary">
+            Ver menú
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="contacto.html" class="btn btn--ghost">Contáctanos</a>
+        </div>
+
+        <div class="hero__meta reveal reveal--delay-3">
+          <div class="hero__meta-item">
+            <strong>9</strong>
+            <span>Variedades</span>
+          </div>
+          <div class="hero__meta-item">
+            <strong>100%</strong>
+            <span>Artesanal</span>
+          </div>
+          <div class="hero__meta-item">
+            <strong>4.9★</strong>
+            <span>120+ reseñas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal reveal--delay-2">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plato grande -->
+          <defs>
+            <radialGradient id="plato" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e8e0d0"/>
+            </radialGradient>
+            <radialGradient id="rolBig" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f0c896"/>
+              <stop offset="100%" stop-color="#a8763d"/>
+            </radialGradient>
+            <linearGradient id="brownieBig" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5a3a2a"/>
+              <stop offset="100%" stop-color="#2a1810"/>
+            </linearGradient>
+            <radialGradient id="galletaBig" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#e8b87a"/>
+              <stop offset="100%" stop-color="#a8763d"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Fondo decorativo -->
+          <circle cx="250" cy="250" r="200" fill="#ffffff" opacity="0.4"/>
+          <circle cx="250" cy="250" r="160" fill="url(#plato)"/>
+          <circle cx="250" cy="250" r="160" fill="none" stroke="#bd2f24" stroke-width="1.5" opacity="0.15"/>
+
+          <!-- Rol de canela arriba -->
+          <g transform="translate(250 130)">
+            <ellipse cx="0" cy="5" rx="60" ry="8" fill="rgba(0,0,0,0.1)"/>
+            <circle r="55" fill="url(#rolBig)"/>
+            <path d="M 0 0 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0
+                     M 0 0 m -33 0 a 33 33 0 1 1 66 0 a 33 33 0 1 1 -66 0
+                     M 0 0 m -22 0 a 22 22 0 1 1 44 0 a 22 22 0 1 1 -44 0
+                     M 0 0 m -11 0 a 11 11 0 1 1 22 0 a 11 11 0 1 1 -22 0"
+                  fill="none" stroke="#6b4423" stroke-width="2.5" opacity="0.6"/>
+            <ellipse cx="0" cy="-30" rx="40" ry="6" fill="#fff" opacity="0.85"/>
+          </g>
+
+          <!-- Brownie izquierda -->
+          <g transform="translate(155 290) rotate(-8)">
+            <rect x="-50" y="-25" width="100" height="50" rx="5" fill="url(#brownieBig)"/>
+            <rect x="-50" y="-25" width="100" height="8" rx="5" fill="#7a4a30" opacity="0.7"/>
+            <circle cx="-25" cy="-5" r="2.5" fill="#1a0e08"/>
+            <circle cx="0" cy="5" r="2" fill="#1a0e08"/>
+            <circle cx="25" cy="-8" r="2.5" fill="#1a0e08"/>
+            <circle cx="15" cy="15" r="2" fill="#1a0e08"/>
+          </g>
+
+          <!-- Galleta derecha -->
+          <g transform="translate(345 290) rotate(12)">
+            <circle r="50" fill="url(#galletaBig)"/>
+            <circle r="50" fill="none" stroke="#8b5a2b" stroke-width="1" opacity="0.3"/>
+            <circle cx="-15" cy="-12" r="4" fill="#3a2418"/>
+            <circle cx="12" cy="-8" r="3.5" fill="#3a2418"/>
+            <circle cx="-5" cy="15" r="4.5" fill="#3a2418"/>
+            <circle cx="20" cy="18" r="3" fill="#3a2418"/>
+            <circle cx="-20" cy="20" r="3" fill="#3a2418"/>
+            <circle cx="8" cy="0" r="2.5" fill="#3a2418"/>
+          </g>
+
+          <!-- Detalles decorativos -->
+          <circle cx="100" cy="100" r="4" fill="#bd2f24" opacity="0.4"/>
+          <circle cx="420" cy="140" r="6" fill="#bd2f24" opacity="0.3"/>
+          <circle cx="80" cy="380" r="5" fill="#bd2f24" opacity="0.4"/>
+          <circle cx="430" cy="400" r="4" fill="#bd2f24" opacity="0.5"/>
+          <path d="M 60 200 Q 70 195 80 200" stroke="#bd2f24" stroke-width="2" fill="none" opacity="0.4"/>
+          <path d="M 420 320 Q 430 315 440 320" stroke="#bd2f24" stroke-width="2" fill="none" opacity="0.4"/>
+        </svg>
+
+        <div class="hero__sticker">
+          Recién<br>horneado<br>hoy
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================ FAVORITOS ================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__header-left">
+          <span class="eyebrow reveal">Nuestros favoritos</span>
+          <h2 class="section__title reveal">
+            Los que nunca<br>fallan en la <em>vitrina</em>
+          </h2>
+        </div>
+        <a href="menu.html" class="btn btn--ghost btn--small reveal">Ver todo el menú</a>
+      </div>
+
+      <div class="products" data-productos-destacados>
+        <!-- Renderizado por JavaScript desde productos.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ HISTORIA ================ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="story">
+
+        <div class="story__visual reveal">
+          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hornoBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d4a05a"/>
+                <stop offset="100%" stop-color="#8b5a2b"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="url(#hornoBg)"/>
+            <!-- Mesón -->
+            <rect x="0" y="380" width="400" height="120" fill="#3a2418"/>
+            <rect x="0" y="380" width="400" height="6" fill="#1a0e08"/>
+            <!-- Tabla de madera -->
+            <rect x="50" y="340" width="200" height="50" rx="4" fill="#a8763d"/>
+            <line x1="50" y1="355" x2="250" y2="355" stroke="#6b4423" stroke-width="0.5"/>
+            <line x1="50" y1="370" x2="250" y2="370" stroke="#6b4423" stroke-width="0.5"/>
+            <!-- Galletas en la tabla -->
+            <circle cx="90" cy="340" r="22" fill="#e8b87a"/>
+            <circle cx="85" cy="335" r="3" fill="#3a2418"/>
+            <circle cx="95" cy="345" r="2.5" fill="#3a2418"/>
+            <circle cx="150" cy="340" r="22" fill="#e8b87a"/>
+            <circle cx="145" cy="338" r="3" fill="#3a2418"/>
+            <circle cx="155" cy="345" r="2.5" fill="#3a2418"/>
+            <circle cx="210" cy="340" r="22" fill="#e8b87a"/>
+            <circle cx="208" cy="335" r="2.5" fill="#3a2418"/>
+            <circle cx="215" cy="345" r="3" fill="#3a2418"/>
+            <!-- Tarro de harina -->
+            <rect x="290" y="280" width="70" height="100" rx="3" fill="#f5f1ea"/>
+            <rect x="285" y="275" width="80" height="12" rx="3" fill="#bd2f24"/>
+            <text x="325" y="335" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" fill="#3a2418">harina</text>
+            <!-- Vapor -->
+            <path d="M 100 280 Q 95 260 105 240 Q 115 220 100 200" stroke="#fff" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+            <path d="M 130 290 Q 135 270 125 250 Q 115 230 130 210" stroke="#fff" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>
+            <!-- Sol/luz -->
+            <circle cx="320" cy="120" r="50" fill="#ffe4b5" opacity="0.4"/>
+            <circle cx="320" cy="120" r="30" fill="#ffe4b5" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <div class="story__content reveal">
+          <span class="eyebrow">Nuestra historia</span>
+          <h2>
+            Empezó como<br>una <em>receta familiar</em>
+          </h2>
+          <p>
+            Ta Bom nació en la cocina de mi abuela, donde aprendí que los
+            mejores postres no llevan secretos: solo ingredientes honestos,
+            tiempo y atención. Todo lo que horneamos sigue saliendo de ahí —
+            de esa idea simple.
+          </p>
+          <p>
+            Hacemos tandas pequeñas para que cada brownie tenga su costra,
+            cada galleta su punto exacto, cada rol su espiral perfecta.
+            No producimos en masa. Producimos con cariño.
+          </p>
+
+          <div class="story__signature">
+            <div>
+              <div class="story__signature-name">Camila Rojas</div>
+              <div class="story__signature-role">Fundadora & Repostera</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ TESTIMONIOS ================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__header-left">
+          <span class="eyebrow reveal">Lo que dicen</span>
+          <h2 class="section__title reveal">
+            120+ reseñas con<br>5 <em>estrellas</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="testimonials">
+        <article class="testimonial reveal">
+          <p class="testimonial__quote">
+            El brownie con dulce de leche es lo mejor que he probado en años.
+            Lo pido cada semana sin culpa.
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">M</div>
+            <div>
+              <div class="testimonial__name">María Fernández</div>
+              <div class="testimonial__location">La Paz · Cliente frecuente</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial reveal reveal--delay-1">
+          <p class="testimonial__quote">
+            Pedí roles de canela para el desayuno de mi mamá y todos quedaron
+            encantados. El glaseado tiene el punto justo.
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">D</div>
+            <div>
+              <div class="testimonial__name">Diego Mamani</div>
+              <div class="testimonial__location">El Alto · Compra mensual</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial reveal reveal--delay-2">
+          <p class="testimonial__quote">
+            Las galletas dobles de chocolate son mi recompensa de fin de
+            semana. Suaves por dentro, perfectas por fuera.
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">S</div>
+            <div>
+              <div class="testimonial__name">Sofía Quispe</div>
+              <div class="testimonial__location">Sopocachi · Compra semanal</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ FOOTER ================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div>
+          <div class="logo">
+            <span class="logo__mark">TB</span>
+            <span>Ta Bom</span>
+          </div>
+          <p class="footer__about">
+            Repostería artesanal hecha a mano en La Paz, Bolivia.
+            Brownies, galletas y roles horneados todos los días.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Navegar</h4>
+          <ul class="footer__list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Visítanos</h4>
+          <ul class="footer__list">
+            <li><span>Av. Sánchez Lima 2345</span></li>
+            <li><span>Sopocachi, La Paz</span></li>
+            <li><span>Lun–Sáb · 8:00–19:00</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Contacto</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+59171234567">+591 7 123 4567</a></li>
+            <li><a href="mailto:hola@tabom.bo">hola@tabom.bo</a></li>
+            <li><a href="#">@tabom.bo</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-anio>2026</span> Ta Bom. Todos los derechos reservados.</span>
+        <span>Hecho con cariño en La Paz</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

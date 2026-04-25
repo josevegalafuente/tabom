@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú — Ta Bom</title>
+  <meta name="description" content="Conoce todo nuestro menú: brownies, galletas con chispas y roles de canela. Hechos artesanalmente todos los días.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================ NAVEGACIÓN ================ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo" aria-label="Ta Bom inicio">
+        <span class="logo__mark">TB</span>
+        <span>Ta Bom</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav__menu">
+          <li><a href="index.html" class="nav__link">Inicio</a></li>
+          <li><a href="menu.html" class="nav__link">Menú</a></li>
+          <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="contacto.html" class="btn btn--primary btn--small">Contáctanos</a>
+        <button class="cart-btn" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+        <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================ HERO DE PÁGINA ================ -->
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow reveal">Nuestro menú</span>
+      <h1 class="reveal reveal--delay-1">
+        Cada postre,<br>una <em style="color:var(--color-primary);font-style:italic">historia dulce</em>
+      </h1>
+      <p class="page-hero__lead reveal reveal--delay-2">
+        Tres familias de productos, recetas afinadas durante años.
+        Filtra por lo que se te antoja hoy.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================ FILTROS Y PRODUCTOS ================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="filters reveal">
+        <button class="filter-chip is-active" data-filtro="todos">Todos</button>
+        <button class="filter-chip" data-filtro="brownies">Brownies</button>
+        <button class="filter-chip" data-filtro="galletas">Galletas</button>
+        <button class="filter-chip" data-filtro="roles">Roles de canela</button>
+      </div>
+
+      <div class="products" data-productos-todos>
+        <!-- Renderizado por JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================ FOOTER ================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div>
+          <div class="logo">
+            <span class="logo__mark">TB</span>
+            <span>Ta Bom</span>
+          </div>
+          <p class="footer__about">
+            Repostería artesanal hecha a mano en La Paz, Bolivia.
+            Brownies, galletas y roles horneados todos los días.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Navegar</h4>
+          <ul class="footer__list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Visítanos</h4>
+          <ul class="footer__list">
+            <li><span>Av. Sánchez Lima 2345</span></li>
+            <li><span>Sopocachi, La Paz</span></li>
+            <li><span>Lun–Sáb · 8:00–19:00</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Contacto</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+59171234567">+591 7 123 4567</a></li>
+            <li><a href="mailto:hola@tabom.bo">hola@tabom.bo</a></li>
+            <li><a href="#">@tabom.bo</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-anio>2026</span> Ta Bom. Todos los derechos reservados.</span>
+        <span>Hecho con cariño en La Paz</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
