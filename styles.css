@@ -226,6 +226,13 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   gap: var(--space-2);
   font-size: var(--fs-lg);
   color: var(--color-text);
+  white-space: nowrap;          /* evita que "Ta Bom" se rompa en dos líneas */
+  flex-shrink: 0;               /* el logo siempre conserva su tamaño */
+  min-width: 0;
+}
+
+.logo .brand-name {
+  white-space: nowrap;
 }
 
 /* Marca circular del logo: acepta texto o <img> */
@@ -1470,6 +1477,31 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
     --space-24: 4rem;
     --space-16: 2.5rem;
   }
+
+  /* ---- HEADER MÓVIL: arreglar overflow ---- */
+  .nav__inner {
+    gap: var(--space-3);
+  }
+  /* El botón CTA del header (Ordenar / Contáctanos) se oculta en móvil
+     porque el menú hamburguesa ya da acceso a las mismas páginas */
+  .nav__actions .btn {
+    display: none;
+  }
+  .nav__actions {
+    gap: var(--space-2);
+  }
+  .logo {
+    font-size: var(--fs-base);
+  }
+  .logo__mark {
+    width: 34px;
+    height: 34px;
+  }
+  .cart-btn {
+    width: 40px;
+    height: 40px;
+  }
+
   .nav__menu {
     position: fixed;
     top: 73px;
