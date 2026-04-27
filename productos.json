@@ -4,7 +4,7 @@
       "id": "brownie-clasico",
       "nombre": "Brownie Clásico",
       "descripcion": "Nuestro brownie original: chocolate semi-amargo, textura húmeda y costra crujiente. Imposible resistirse.",
-      "precio": 18,
+      "precio": 5,
       "categoria": "brownies",
       "destacado": true,
       "etiqueta": "Más vendido"
@@ -13,7 +13,7 @@
       "id": "brownie-nuez",
       "nombre": "Brownie con Nuez",
       "descripcion": "El clásico potenciado con nueces tostadas. Crujiente por fuera, denso y chocolatoso por dentro.",
-      "precio": 22,
+      "precio": 7,
       "categoria": "brownies",
       "destacado": false
     },
@@ -21,7 +21,7 @@
       "id": "brownie-dulce-leche",
       "nombre": "Brownie Dulce de Leche",
       "descripcion": "Brownie premium relleno de dulce de leche artesanal. Para quienes buscan algo extraordinario.",
-      "precio": 26,
+      "precio": 8,
       "categoria": "brownies",
       "destacado": true,
       "etiqueta": "Nuevo"
@@ -30,7 +30,7 @@
       "id": "galleta-chispas",
       "nombre": "Galleta de Chispas",
       "descripcion": "Galleta gigante con chispas de chocolate de tres tipos. Suave por dentro, dorada por fuera.",
-      "precio": 14,
+      "precio": 5,
       "categoria": "galletas",
       "destacado": true,
       "etiqueta": "Favorita"
@@ -39,7 +39,7 @@
       "id": "galleta-doble",
       "nombre": "Doble Chocolate",
       "descripcion": "Masa de chocolate intenso con chispas blancas y semiamargas. Para los más golosos.",
-      "precio": 16,
+      "precio": 6,
       "categoria": "galletas",
       "destacado": false
     },
@@ -47,7 +47,7 @@
       "id": "galleta-avena",
       "nombre": "Avena con Pasas",
       "descripcion": "Una receta de la abuela: avena tostada, pasas hidratadas en ron y un toque de canela.",
-      "precio": 14,
+      "precio": 8,
       "categoria": "galletas",
       "destacado": false
     },
@@ -55,16 +55,16 @@
       "id": "rol-canela",
       "nombre": "Rol de Canela",
       "descripcion": "Espirales suaves de masa enriquecida, canela ceylán y glaseado de queso crema. Recién horneado.",
-      "precio": 24,
+      "precio": 6,
       "categoria": "roles",
       "destacado": true,
       "etiqueta": "Recomendado"
     },
     {
-      "id": "rol-pecanas",
-      "nombre": "Rol de Pecanas",
-      "descripcion": "Variante con caramelo de pecanas tostadas. Más complejo, igual de irresistible.",
-      "precio": 28,
+      "id": "rol-dulce-leche",
+      "nombre": "Rol con Dulce de Leche",
+      "descripcion": "Variante con dulce de leche artesanal corriendo entre las espirales. Cálido, cremoso y muy nuestro.",
+      "precio": 8,
       "categoria": "roles",
       "destacado": false
     },
@@ -72,7 +72,7 @@
       "id": "rol-nutella",
       "nombre": "Rol de Nutella",
       "descripcion": "Para los amantes del chocolate y avellana. Glaseado ligero para no opacar el relleno.",
-      "precio": 28,
+      "precio": 9,
       "categoria": "roles",
       "destacado": true,
       "etiqueta": "Edición especial"

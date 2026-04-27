@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ta Bom — Brownies, galletas y roles de canela artesanales</title>
-  <meta name="description" content="Repostería artesanal en La Paz. Brownies, galletas con chispas de chocolate y roles de canela horneados con cariño todos los días.">
+  <title>Ta Bom — Brownies, galletas y roles de canela artesanales · Tarija</title>
+  <meta name="description" content="Repostería artesanal en Tarija, Bolivia. Brownies, galletas con chispas de chocolate y roles de canela horneados con cariño todos los días.">
 
   <!-- Tipografías: Fraunces (display) + Manrope (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,9 +18,26 @@
   <!-- ================ NAVEGACIÓN ================ -->
   <header class="nav">
     <div class="container nav__inner">
+
+      <!--
+        ============================================================
+        🖼️ LOGO TA BOM (HEADER)
+        ============================================================
+        El círculo dice "TB" por ahora. Para usar tu propio logo:
+
+        1. Crea una carpeta "assets" en la raíz del proyecto.
+        2. Coloca tu imagen ahí (ej: assets/logo-tabom.png).
+           Recomendación: cuadrada, mínimo 128×128px, fondo transparente.
+        3. Reemplaza la línea de abajo que dice <span class="logo__mark">TB</span>
+           por:  <span class="logo__mark"><img src="assets/logo-tabom.png" alt="Logo Ta Bom"></span>
+
+        El círculo y todos los estilos ya están listos: la imagen
+        se ajusta automáticamente al círculo.
+        ============================================================
+      -->
       <a href="index.html" class="logo" aria-label="Ta Bom inicio">
         <span class="logo__mark">TB</span>
-        <span>Ta Bom</span>
+        <span class="brand-name">Ta Bom</span>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -54,7 +71,7 @@
     <div class="container hero__inner">
 
       <div class="hero__content">
-        <span class="eyebrow reveal">Repostería artesanal · La Paz</span>
+        <span class="eyebrow reveal">Repostería artesanal · Tarija</span>
         <h1 class="hero__title reveal reveal--delay-1">
           Recién <em>horneado</em>,<br>siempre con cariño
         </h1>
@@ -84,15 +101,14 @@
             <span>Artesanal</span>
           </div>
           <div class="hero__meta-item">
-            <strong>4.9★</strong>
-            <span>120+ reseñas</span>
+            <strong>3 íconos</strong>
+            <span>Brownies · Galletas · Roles</span>
           </div>
         </div>
       </div>
 
       <div class="hero__visual reveal reveal--delay-2">
         <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-          <!-- Plato grande -->
           <defs>
             <radialGradient id="plato" cx="50%" cy="40%" r="55%">
               <stop offset="0%" stop-color="#ffffff"/>
@@ -112,12 +128,10 @@
             </radialGradient>
           </defs>
 
-          <!-- Fondo decorativo -->
           <circle cx="250" cy="250" r="200" fill="#ffffff" opacity="0.4"/>
           <circle cx="250" cy="250" r="160" fill="url(#plato)"/>
           <circle cx="250" cy="250" r="160" fill="none" stroke="#bd2f24" stroke-width="1.5" opacity="0.15"/>
 
-          <!-- Rol de canela arriba -->
           <g transform="translate(250 130)">
             <ellipse cx="0" cy="5" rx="60" ry="8" fill="rgba(0,0,0,0.1)"/>
             <circle r="55" fill="url(#rolBig)"/>
@@ -129,7 +143,6 @@
             <ellipse cx="0" cy="-30" rx="40" ry="6" fill="#fff" opacity="0.85"/>
           </g>
 
-          <!-- Brownie izquierda -->
           <g transform="translate(155 290) rotate(-8)">
             <rect x="-50" y="-25" width="100" height="50" rx="5" fill="url(#brownieBig)"/>
             <rect x="-50" y="-25" width="100" height="8" rx="5" fill="#7a4a30" opacity="0.7"/>
@@ -139,7 +152,6 @@
             <circle cx="15" cy="15" r="2" fill="#1a0e08"/>
           </g>
 
-          <!-- Galleta derecha -->
           <g transform="translate(345 290) rotate(12)">
             <circle r="50" fill="url(#galletaBig)"/>
             <circle r="50" fill="none" stroke="#8b5a2b" stroke-width="1" opacity="0.3"/>
@@ -151,7 +163,6 @@
             <circle cx="8" cy="0" r="2.5" fill="#3a2418"/>
           </g>
 
-          <!-- Detalles decorativos -->
           <circle cx="100" cy="100" r="4" fill="#bd2f24" opacity="0.4"/>
           <circle cx="420" cy="140" r="6" fill="#bd2f24" opacity="0.3"/>
           <circle cx="80" cy="380" r="5" fill="#bd2f24" opacity="0.4"/>
@@ -201,14 +212,11 @@
               </linearGradient>
             </defs>
             <rect width="400" height="500" fill="url(#hornoBg)"/>
-            <!-- Mesón -->
             <rect x="0" y="380" width="400" height="120" fill="#3a2418"/>
             <rect x="0" y="380" width="400" height="6" fill="#1a0e08"/>
-            <!-- Tabla de madera -->
             <rect x="50" y="340" width="200" height="50" rx="4" fill="#a8763d"/>
             <line x1="50" y1="355" x2="250" y2="355" stroke="#6b4423" stroke-width="0.5"/>
             <line x1="50" y1="370" x2="250" y2="370" stroke="#6b4423" stroke-width="0.5"/>
-            <!-- Galletas en la tabla -->
             <circle cx="90" cy="340" r="22" fill="#e8b87a"/>
             <circle cx="85" cy="335" r="3" fill="#3a2418"/>
             <circle cx="95" cy="345" r="2.5" fill="#3a2418"/>
@@ -218,14 +226,11 @@
             <circle cx="210" cy="340" r="22" fill="#e8b87a"/>
             <circle cx="208" cy="335" r="2.5" fill="#3a2418"/>
             <circle cx="215" cy="345" r="3" fill="#3a2418"/>
-            <!-- Tarro de harina -->
             <rect x="290" y="280" width="70" height="100" rx="3" fill="#f5f1ea"/>
             <rect x="285" y="275" width="80" height="12" rx="3" fill="#bd2f24"/>
             <text x="325" y="335" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" fill="#3a2418">harina</text>
-            <!-- Vapor -->
             <path d="M 100 280 Q 95 260 105 240 Q 115 220 100 200" stroke="#fff" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
             <path d="M 130 290 Q 135 270 125 250 Q 115 230 130 210" stroke="#fff" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>
-            <!-- Sol/luz -->
             <circle cx="320" cy="120" r="50" fill="#ffe4b5" opacity="0.4"/>
             <circle cx="320" cy="120" r="30" fill="#ffe4b5" opacity="0.6"/>
           </svg>
@@ -250,7 +255,7 @@
 
           <div class="story__signature">
             <div>
-              <div class="story__signature-name">Camila Rojas</div>
+              <div class="story__signature-name">Karla Perrufino</div>
               <div class="story__signature-role">Fundadora & Repostera</div>
             </div>
           </div>
@@ -265,9 +270,9 @@
     <div class="container">
       <div class="section__header">
         <div class="section__header-left">
-          <span class="eyebrow reveal">Lo que dicen</span>
+          <span class="eyebrow reveal">Hablan por nosotros</span>
           <h2 class="section__title reveal">
-            120+ reseñas con<br>5 <em>estrellas</em>
+            Cada bocado, una<br><em>razón para volver</em>
           </h2>
         </div>
       </div>
@@ -282,7 +287,7 @@
             <div class="testimonial__avatar">M</div>
             <div>
               <div class="testimonial__name">María Fernández</div>
-              <div class="testimonial__location">La Paz · Cliente frecuente</div>
+              <div class="testimonial__location">Tarija · Cliente frecuente</div>
             </div>
           </div>
         </article>
@@ -296,7 +301,7 @@
             <div class="testimonial__avatar">D</div>
             <div>
               <div class="testimonial__name">Diego Mamani</div>
-              <div class="testimonial__location">El Alto · Compra mensual</div>
+              <div class="testimonial__location">Tarija · Compra mensual</div>
             </div>
           </div>
         </article>
@@ -310,7 +315,7 @@
             <div class="testimonial__avatar">S</div>
             <div>
               <div class="testimonial__name">Sofía Quispe</div>
-              <div class="testimonial__location">Sopocachi · Compra semanal</div>
+              <div class="testimonial__location">Tarija · Compra semanal</div>
             </div>
           </div>
         </article>
@@ -324,12 +329,17 @@
       <div class="footer__grid">
 
         <div>
+          <!--
+            🖼️ LOGO EN FOOTER — Mismo procedimiento que el header.
+            Reemplaza <span class="logo__mark">TB</span> por:
+            <span class="logo__mark"><img src="assets/logo-tabom.png" alt="Logo Ta Bom"></span>
+          -->
           <div class="logo">
             <span class="logo__mark">TB</span>
-            <span>Ta Bom</span>
+            <span class="brand-name">Ta Bom</span>
           </div>
           <p class="footer__about">
-            Repostería artesanal hecha a mano en La Paz, Bolivia.
+            Repostería artesanal hecha a mano en Tarija, Bolivia.
             Brownies, galletas y roles horneados todos los días.
           </p>
         </div>
@@ -346,8 +356,8 @@
         <div>
           <h4 class="footer__heading">Visítanos</h4>
           <ul class="footer__list">
-            <li><span>Av. Sánchez Lima 2345</span></li>
-            <li><span>Sopocachi, La Paz</span></li>
+            <li><span>Por ahora, solo pedidos en línea</span></li>
+            <li><span>Pronto, muy pronto, con sucursal</span></li>
             <li><span>Lun–Sáb · 8:00–19:00</span></li>
           </ul>
         </div>
@@ -355,9 +365,9 @@
         <div>
           <h4 class="footer__heading">Contacto</h4>
           <ul class="footer__list">
-            <li><a href="tel:+59171234567">+591 7 123 4567</a></li>
-            <li><a href="mailto:hola@tabom.bo">hola@tabom.bo</a></li>
-            <li><a href="#">@tabom.bo</a></li>
+            <li><a href="tel:+59173484093">+591 7 348 4093</a></li>
+            <li><a href="mailto:tabom.tarija@gmail.com">tabom.tarija@gmail.com</a></li>
+            <li><a href="#">@tabom.tarija</a></li>
           </ul>
         </div>
 
@@ -365,7 +375,7 @@
 
       <div class="footer__bottom">
         <span>© <span data-anio>2026</span> Ta Bom. Todos los derechos reservados.</span>
-        <span>Hecho con cariño en La Paz</span>
+        <span>Hecho con cariño en Tarija</span>
       </div>
     </div>
   </footer>

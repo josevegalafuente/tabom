@@ -1,9 +1,38 @@
 /* ============================================
    TA BOM — Sistema de diseño
-   Paleta: cálida artesanal con acentos rojo
+   Tarija, Bolivia · Repostería artesanal
    ============================================ */
 
-/* --- Tokens de diseño --- */
+
+/* ========== TIPOGRAFÍA TAN NIMBUS (LOGO) ==========
+   👉 INSTRUCCIONES PARA AGREGAR LA FUENTE TAN NIMBUS:
+
+   La fuente "Tan Nimbus" es de TanType y se obtiene en:
+     • https://creativemarket.com/tantype/6275707-TAN-NIMBUS  (compra)
+     • https://tantype.com/tan-nimbus-font-free-download/      (versión personal)
+
+   Pasos:
+     1. Crea una carpeta llamada "fonts" en la raíz del proyecto.
+     2. Copia los archivos de la fuente ahí (idealmente .woff2 y .woff).
+     3. Descomenta el bloque @font-face de abajo y ajusta el nombre del archivo.
+
+   Mientras tanto, la marca usa Fraunces como respaldo (se ve bien también).
+*/
+
+/*
+@font-face {
+  font-family: 'Tan Nimbus';
+  src: url('fonts/TAN-NIMBUS.woff2') format('woff2'),
+       url('fonts/TAN-NIMBUS.woff')  format('woff'),
+       url('fonts/TAN-NIMBUS.otf')   format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+
+/* ========== TOKENS DE DISEÑO ========== */
 :root {
   /* Colores de marca */
   --color-primary:        #bd2f24;
@@ -17,8 +46,9 @@
   --color-border:         rgba(26, 26, 26, 0.08);
 
   /* Tipografía */
+  --font-brand:   'Tan Nimbus', 'Fraunces', Georgia, serif;
   --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
-  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body:    'Manrope', system-ui, -apple-system, sans-serif;
 
   /* Escala tipográfica */
   --fs-xs:   0.75rem;
@@ -60,7 +90,8 @@
   --max-width: 1200px;
 }
 
-/* --- Reset moderno --- */
+
+/* ========== RESET MODERNO ========== */
 *,
 *::before,
 *::after {
@@ -83,6 +114,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
 }
 
 img,
@@ -111,7 +146,8 @@ select {
   color: inherit;
 }
 
-/* --- Utilidades --- */
+
+/* ========== UTILIDADES ========== */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -152,9 +188,16 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
 
 .italic { font-style: italic; }
 
-/* ============================================
-   NAVEGACIÓN
-   ============================================ */
+/* Nombre de marca "Ta Bom" — usa Tan Nimbus cuando esté disponible */
+.brand-name {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+
+/* ========== NAVEGACIÓN ========== */
 .nav {
   position: sticky;
   top: 0;
@@ -181,17 +224,14 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 600;
-  font-style: italic;
   color: var(--color-text);
-  letter-spacing: -0.02em;
 }
 
+/* Marca circular del logo: acepta texto o <img> */
 .logo__mark {
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--color-primary);
   display: grid;
@@ -201,6 +241,15 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   font-size: var(--fs-sm);
   font-weight: 700;
   font-family: var(--font-body);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Cuando coloques una <img> dentro del logo, llenará el círculo */
+.logo__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .nav__menu {
@@ -317,19 +366,12 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   transition: transform var(--transition), opacity var(--transition);
 }
 
-.nav__toggle.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.nav__toggle.is-open span:nth-child(2) {
-  opacity: 0;
-}
-.nav__toggle.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
+.nav__toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav__toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ============================================
-   BOTONES
-   ============================================ */
+
+/* ========== BOTONES ========== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -356,6 +398,12 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   box-shadow: var(--shadow-red);
 }
 
+.btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--color-text);
@@ -372,9 +420,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   font-size: var(--fs-xs);
 }
 
-/* ============================================
-   HERO — INICIO
-   ============================================ */
+
+/* ========== HERO ========== */
 .hero {
   position: relative;
   padding-block: var(--space-16) var(--space-24);
@@ -462,7 +509,6 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   letter-spacing: 0.12em;
 }
 
-/* Ilustración SVG del hero */
 .hero__visual {
   position: relative;
   aspect-ratio: 1;
@@ -499,9 +545,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   50%      { transform: rotate(-12deg) translateY(-10px); }
 }
 
-/* ============================================
-   SECCIONES
-   ============================================ */
+
+/* ========== SECCIONES ========== */
 .section {
   padding-block: var(--space-24);
 }
@@ -532,9 +577,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   font-style: italic;
 }
 
-/* ============================================
-   PRODUCTOS — Tarjetas
-   ============================================ */
+
+/* ========== TARJETAS DE PRODUCTO ========== */
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -564,13 +608,16 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   overflow: hidden;
 }
 
-.product-card__media svg {
+.product-card__media svg,
+.product-card__media img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   transition: transform 0.6s var(--ease-out);
 }
 
-.product-card:hover .product-card__media svg {
+.product-card:hover .product-card__media svg,
+.product-card:hover .product-card__media img {
   transform: scale(1.06);
 }
 
@@ -585,6 +632,7 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  z-index: 2;
 }
 
 .product-card__body {
@@ -650,9 +698,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   height: 16px;
 }
 
-/* ============================================
-   HISTORIA / SOBRE NOSOTROS
-   ============================================ */
+
+/* ========== HISTORIA ========== */
 .story {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -706,9 +753,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   letter-spacing: 0.1em;
 }
 
-/* ============================================
-   TESTIMONIOS
-   ============================================ */
+
+/* ========== TESTIMONIOS ========== */
 .testimonials {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -772,9 +818,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   color: var(--color-text-muted);
 }
 
-/* ============================================
-   PÁGINA MENÚ
-   ============================================ */
+
+/* ========== HERO PÁGINA INTERIOR ========== */
 .page-hero {
   padding-block: var(--space-16) var(--space-12);
   text-align: center;
@@ -800,6 +845,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   font-size: var(--fs-md);
 }
 
+
+/* ========== FILTROS ========== */
 .filters {
   display: flex;
   justify-content: center;
@@ -829,9 +876,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   border-color: var(--color-primary);
 }
 
-/* ============================================
-   PÁGINA CONTACTO
-   ============================================ */
+
+/* ========== CONTACTO ========== */
 .contact-grid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -908,7 +954,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   height: 18px;
 }
 
-/* Formulario */
+
+/* ========== FORMULARIO ========== */
 .form {
   background: var(--color-bg);
   padding: var(--space-12);
@@ -976,7 +1023,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
 }
 
 .form__group.is-invalid .form__input,
-.form__group.is-invalid .form__textarea {
+.form__group.is-invalid .form__textarea,
+.form__group.is-invalid .form__select {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
 }
@@ -999,20 +1047,29 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   padding-block: 1rem;
 }
 
-.form__success {
+.form__feedback {
   display: none;
   padding: var(--space-4);
-  background: var(--color-primary-soft);
   border-radius: var(--radius-sm);
-  color: var(--color-primary-dark);
   font-size: var(--fs-sm);
   text-align: center;
   margin-top: var(--space-4);
+  animation: slideIn 0.4s var(--ease-out);
 }
 
-.form__success.is-visible {
+.form__feedback.is-visible {
   display: block;
-  animation: slideIn 0.4s var(--ease-out);
+}
+
+.form__feedback--success {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.form__feedback--error {
+  background: rgba(189, 47, 36, 0.15);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary);
 }
 
 @keyframes slideIn {
@@ -1020,9 +1077,232 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ============================================
-   FOOTER
-   ============================================ */
+
+/* ========== DRAWER DEL CARRITO ========== */
+.cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cart-drawer.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.cart-drawer__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.5);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.cart-drawer.is-open .cart-drawer__overlay {
+  opacity: 1;
+}
+
+.cart-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+
+.cart-drawer.is-open .cart-drawer__panel {
+  transform: translateX(0);
+}
+
+.cart-drawer__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-drawer__header h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+}
+
+.cart-drawer__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  display: grid;
+  place-items: center;
+  transition: background var(--transition);
+}
+
+.cart-drawer__close:hover {
+  background: var(--color-primary-soft);
+}
+
+.cart-drawer__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cart-drawer__items {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-6);
+}
+
+.cart-drawer__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.cart-drawer__empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  display: grid;
+  place-items: center;
+}
+
+.cart-drawer__empty-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-text-muted);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item__media {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.cart-item__media svg,
+.cart-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.cart-item__price {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.cart-qty-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  transition: background var(--transition);
+}
+
+.cart-qty-btn:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.cart-item__qty {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+.cart-item__remove {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  margin-left: var(--space-2);
+}
+
+.cart-item__remove:hover {
+  color: var(--color-primary);
+}
+
+.cart-item__total {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.cart-drawer__footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.cart-drawer__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-4);
+}
+
+.cart-drawer__total-label {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.cart-drawer__total-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+.cart-drawer__checkout {
+  width: 100%;
+}
+
+
+/* ========== FOOTER ========== */
 .footer {
   background: var(--color-primary-dark);
   color: var(--color-bg);
@@ -1093,9 +1373,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* ============================================
-   TOAST DE NOTIFICACIÓN
-   ============================================ */
+
+/* ========== TOAST ========== */
 .toast {
   position: fixed;
   bottom: var(--space-8);
@@ -1110,9 +1389,10 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  z-index: 1000;
+  z-index: 1100;
   transform: translateY(120%);
   transition: transform var(--transition);
+  max-width: 360px;
 }
 
 .toast.is-visible {
@@ -1134,9 +1414,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
   height: 14px;
 }
 
-/* ============================================
-   ANIMACIONES DE ENTRADA (scroll reveal)
-   ============================================ */
+
+/* ========== ANIMACIONES SCROLL ========== */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -1152,9 +1431,8 @@ h3 { font-size: clamp(1.5rem, 3vw, var(--fs-xl)); }
 .reveal--delay-2 { transition-delay: 0.2s; }
 .reveal--delay-3 { transition-delay: 0.3s; }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
+
+/* ========== RESPONSIVE ========== */
 @media (max-width: 960px) {
   .hero__inner {
     grid-template-columns: 1fr;

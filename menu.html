@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menú — Ta Bom</title>
-  <meta name="description" content="Conoce todo nuestro menú: brownies, galletas con chispas y roles de canela. Hechos artesanalmente todos los días.">
+  <title>Menú — Ta Bom · Tarija</title>
+  <meta name="description" content="Conoce todo nuestro menú: brownies, galletas con chispas y roles de canela. Hechos artesanalmente en Tarija, Bolivia.">
 
+  <!-- Tipografías: Fraunces (display) + Manrope (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
@@ -17,9 +18,26 @@
   <!-- ================ NAVEGACIÓN ================ -->
   <header class="nav">
     <div class="container nav__inner">
+
+      <!--
+        ============================================================
+        🖼️ LOGO TA BOM (HEADER)
+        ============================================================
+        El círculo dice "TB" por ahora. Para usar tu propio logo:
+
+        1. Crea una carpeta "assets" en la raíz del proyecto.
+        2. Coloca tu imagen ahí (ej: assets/logo-tabom.png).
+           Recomendación: cuadrada, mínimo 128×128px, fondo transparente.
+        3. Reemplaza la línea de abajo que dice <span class="logo__mark">TB</span>
+           por:  <span class="logo__mark"><img src="assets/logo-tabom.png" alt="Logo Ta Bom"></span>
+
+        El círculo y todos los estilos ya están listos: la imagen
+        se ajusta automáticamente al círculo.
+        ============================================================
+      -->
       <a href="index.html" class="logo" aria-label="Ta Bom inicio">
         <span class="logo__mark">TB</span>
-        <span>Ta Bom</span>
+        <span class="brand-name">Ta Bom</span>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -72,8 +90,43 @@
         <button class="filter-chip" data-filtro="roles">Roles de canela</button>
       </div>
 
+      <!--
+        ============================================================
+        🖼️ IMÁGENES REALES DE PRODUCTOS
+        ============================================================
+        Las tarjetas de productos se generan automáticamente con
+        JavaScript desde el archivo "productos.json".
+
+        Por defecto se muestran ilustraciones SVG (las animaciones
+        actuales de brownies, galletas y roles). Para reemplazarlas
+        por TUS FOTOS REALES, sigue estos pasos:
+
+        1. Crea una carpeta llamada "assets" en la raíz del proyecto.
+        2. Coloca tus fotos ahí. Sugerencia de nombres:
+              assets/brownie-clasico.jpg
+              assets/brownie-nuez.jpg
+              assets/galleta-chispas.jpg
+              assets/rol-canela.jpg
+              ...etc.
+           Recomendación: imágenes 800x600px, formato .jpg o .webp.
+
+        3. Abre "productos.json" y agrega el campo "imagen" a cada
+           producto que quieras tener foto real. Ejemplo:
+
+              {
+                "id": "brownie-clasico",
+                "nombre": "Brownie Clásico",
+                "imagen": "assets/brownie-clasico.jpg",   ← AGREGA ESTA LÍNEA
+                ...resto de campos
+              }
+
+        4. Listo. El JS detecta automáticamente el campo "imagen":
+           si existe, usa tu foto; si no, deja la ilustración SVG.
+           No necesitas tocar nada más.
+        ============================================================
+      -->
       <div class="products" data-productos-todos>
-        <!-- Renderizado por JavaScript -->
+        <!-- Tarjetas renderizadas por script.js -->
       </div>
 
     </div>
@@ -85,12 +138,17 @@
       <div class="footer__grid">
 
         <div>
+          <!--
+            🖼️ LOGO EN FOOTER — Mismo procedimiento que el header.
+            Reemplaza <span class="logo__mark">TB</span> por:
+            <span class="logo__mark"><img src="assets/logo-tabom.png" alt="Logo Ta Bom"></span>
+          -->
           <div class="logo">
             <span class="logo__mark">TB</span>
-            <span>Ta Bom</span>
+            <span class="brand-name">Ta Bom</span>
           </div>
           <p class="footer__about">
-            Repostería artesanal hecha a mano en La Paz, Bolivia.
+            Repostería artesanal hecha a mano en Tarija, Bolivia.
             Brownies, galletas y roles horneados todos los días.
           </p>
         </div>
@@ -107,8 +165,8 @@
         <div>
           <h4 class="footer__heading">Visítanos</h4>
           <ul class="footer__list">
-            <li><span>Av. Sánchez Lima 2345</span></li>
-            <li><span>Sopocachi, La Paz</span></li>
+            <li><span>Por ahora, solo pedidos en línea</span></li>
+            <li><span>Pronto, muy pronto, con sucursal</span></li>
             <li><span>Lun–Sáb · 8:00–19:00</span></li>
           </ul>
         </div>
@@ -116,9 +174,9 @@
         <div>
           <h4 class="footer__heading">Contacto</h4>
           <ul class="footer__list">
-            <li><a href="tel:+59171234567">+591 7 123 4567</a></li>
-            <li><a href="mailto:hola@tabom.bo">hola@tabom.bo</a></li>
-            <li><a href="#">@tabom.bo</a></li>
+            <li><a href="tel:+59173484093">+591 7 348 4093</a></li>
+            <li><a href="mailto:tabom.tarija@gmail.com">tabom.tarija@gmail.com</a></li>
+            <li><a href="#">@tabom.tarija</a></li>
           </ul>
         </div>
 
@@ -126,7 +184,7 @@
 
       <div class="footer__bottom">
         <span>© <span data-anio>2026</span> Ta Bom. Todos los derechos reservados.</span>
-        <span>Hecho con cariño en La Paz</span>
+        <span>Hecho con cariño en Tarija</span>
       </div>
     </div>
   </footer>
